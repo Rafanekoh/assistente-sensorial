@@ -1,12 +1,12 @@
 {
-  "background_color": "#ffffff",
+  "background_color": "#000000",
   "dir": "ltr",
   "display": "standalone",
   "name": "Assistente Sensorial",
-  "orientation": "any",
-  "scope": "/",
+  "orientation": "portrait",
+  "scope": "https://rafanekoh.github.io/assistente-sensorial/",
   "short_name": "Sensorial",
-  "start_url": "/",
+  "start_url": "/index.html",
   "theme_color": "#000000",
   "icons": [
     {
@@ -22,5 +22,17 @@
       "is256x256": false,
       "is192x192": false
     }
+  ],
+  "id": "index.html",
+  "description": "Um assistente sensorial que utiliza IA para reconhecimento de objetos, pessoas, cores, luz e leitura de textos para auxílio na acessibilidade.",
+  "lang": "pt",
+  "prefer_related_applications": false,
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "display_override": [
+    "standalone",
+    "window-controls-overlay"
   ]
 }
