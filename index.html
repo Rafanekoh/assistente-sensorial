@@ -257,10 +257,18 @@
 
         async function init() {
             try {
+                // Solicitação explícita de permissão para evitar tela preta em APKs
+                const preStream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: "environment" } 
+                });
+                preStream.getTracks().forEach(track => track.stop());
+
+                // Inicialização real do vídeo
                 const stream = await navigator.mediaDevices.getUserMedia({ 
                     video: { facingMode: "environment", width: { ideal: 640 } } 
                 });
                 video.srcObject = stream;
+
                 const [m1, m2] = await Promise.all([
                     cocoSsd.load(),
                     tmImage.load(URL_MODELO_TM + "model.json", URL_MODELO_TM + "metadata.json")
@@ -269,7 +277,10 @@
                 modoDisplay.innerText = MODOS[0];
                 falar("Sistemas prontos.");
                 loop();
-            } catch (e) { falar("Erro na câmera."); }
+            } catch (e) { 
+                falar("Erro na câmera."); 
+                console.error(e);
+            }
         }
 
         function loop() {
